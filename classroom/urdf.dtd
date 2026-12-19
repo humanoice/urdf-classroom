@@ -1,0 +1,41 @@
+<!-- Classroom subset. Order doesn't matter within links or joints. -->
+<!ELEMENT robot (material|link|joint)+>
+<!ATTLIST robot name CDATA #REQUIRED>
+<!ELEMENT link (inertial|visual|collision)*>
+<!ATTLIST link name CDATA #REQUIRED>
+<!ELEMENT inertial (origin|mass|inertia)+>
+<!ELEMENT mass EMPTY>
+<!ATTLIST mass value CDATA #REQUIRED>
+<!ELEMENT inertia EMPTY>
+<!ATTLIST inertia ixx CDATA #REQUIRED ixy CDATA #REQUIRED ixz CDATA #REQUIRED iyy CDATA #REQUIRED iyz CDATA #REQUIRED izz CDATA #REQUIRED>
+<!ELEMENT visual (origin|geometry|material)+>
+<!ATTLIST visual name CDATA #IMPLIED>
+<!ELEMENT collision (origin|geometry)+>
+<!ATTLIST collision name CDATA #IMPLIED>
+<!ELEMENT origin EMPTY>
+<!ATTLIST origin xyz CDATA #IMPLIED rpy CDATA #IMPLIED>
+<!ELEMENT geometry (box|cylinder|sphere|mesh)>
+<!ELEMENT box EMPTY>
+<!ATTLIST box size CDATA #REQUIRED>
+<!ELEMENT cylinder EMPTY>
+<!ATTLIST cylinder radius CDATA #REQUIRED length CDATA #REQUIRED>
+<!ELEMENT sphere EMPTY>
+<!ATTLIST sphere radius CDATA #REQUIRED>
+<!ELEMENT mesh EMPTY>
+<!ATTLIST mesh filename CDATA #REQUIRED scale CDATA #IMPLIED>
+<!ELEMENT material (color?)>
+<!ATTLIST material name CDATA #IMPLIED>
+<!ELEMENT color EMPTY>
+<!ATTLIST color rgba CDATA #REQUIRED>
+<!ELEMENT joint (parent|child|origin|axis|limit|dynamics)+>
+<!ATTLIST joint name CDATA #REQUIRED type (continuous|revolute|prismatic|fixed) #REQUIRED>
+<!ELEMENT parent EMPTY>
+<!ATTLIST parent link CDATA #REQUIRED>
+<!ELEMENT child EMPTY>
+<!ATTLIST child link CDATA #REQUIRED>
+<!ELEMENT axis EMPTY>
+<!ATTLIST axis xyz CDATA #REQUIRED>
+<!ELEMENT limit EMPTY>
+<!ATTLIST limit lower CDATA #IMPLIED upper CDATA #IMPLIED effort CDATA #IMPLIED velocity CDATA #IMPLIED>
+<!ELEMENT dynamics EMPTY>
+<!ATTLIST dynamics damping CDATA #IMPLIED friction CDATA #IMPLIED>

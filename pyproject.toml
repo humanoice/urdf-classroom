@@ -1,0 +1,19 @@
+[project]
+name = "urdf-classroom"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "modal>=1.7,<2",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34",
+    "lxml>=5.4,<7",
+    "itsdangerous>=2.2,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "ruff>=0.15",
+    "playwright>=1.50",
+    "httpx2>=2.18.1",
+]

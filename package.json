@@ -1,0 +1,24 @@
+{
+  "name": "urdf-classroom",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild web/lab.js --bundle --minify --legal-comments=linked --outfile=web/dist/lab.js",
+    "postbuild": "node cloud/assets.mjs"
+  },
+  "dependencies": {
+    "@codemirror/lang-xml": "^6.1.0",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "^1.2.5",
+    "codemirror": "^6.0.2",
+    "three": "^0.187.0",
+    "urdf-loader": "^0.13.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3"
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf3e2" />
+    <title>URDF Classroom · Humanoice</title>
+    <link rel="icon" href="/logo/logo_white_bg.jpg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/unbounded-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/lab.css" />
+    <script src="/assets/dist/lab.js" type="module"></script>
+  </head>
+  <body>
+    <header id="toolbar" hidden>
+      <div class="wrap bar">
+        <div class="brand">
+          <span class="mark"
+            ><img src="/logo/logo_white_bg.jpg" alt="" width="34" height="34"
+          /></span>
+          Humanoice
+        </div>
+        <span class="edition">URDF Classroom</span>
+        <button id="end" class="stop">End session</button>
+      </div>
+    </header>
+    <main id="gate">
+      <form id="login">
+        <input
+          id="password"
+          type="password"
+          aria-label="Class password"
+          placeholder="Enter password"
+          enterkeyhint="go"
+          autocomplete="current-password"
+          aria-describedby="message"
+          required
+        />
+        <button id="enter" type="submit" class="primary" disabled>
+          Enter Classroom
+        </button>
+        <p id="message" role="status" aria-atomic="true">Checking session…</p>
+      </form>
+    </main>
+    <main class="wrap" id="lab" hidden>
+      <article class="editor">
+        <div class="row">
+          <h2>URDF <em>Editor</em></h2>
+          <select id="model" aria-label="Model"></select>
+          <button id="reset" title="Restore original XML">Reset XML</button>
+        </div>
+        <div id="editor"></div>
+        <div class="row feedback">
+          <output id="feedback" role="status">Loading XML…</output>
+          <button id="retry" hidden>Retry</button>
+        </div>
+      </article>
+      <aside aria-label="Robot preview and controls">
+        <article class="monitor">
+          <div class="row">
+            <h2>Preview</h2>
+            <output id="status" class="dot-label">Loading</output>
+          </div>
+          <div id="scene">
+            <canvas id="view" aria-label="3D robot preview"></canvas>
+          </div>
+          <div class="row telemetry">
+            <small>Drag to orbit · Scroll to zoom</small>
+            <label><input type="checkbox" id="visual" checked />Visual</label>
+            <label><input type="checkbox" id="collision" />Collision</label>
+            <button id="camera">Reset view</button>
+          </div>
+        </article>
+        <article class="joints">
+          <div class="row">
+            <h2>Joint <em>control</em></h2>
+            <button id="center">Reset pose</button>
+          </div>
+          <select id="joint" aria-label="Joint"></select>
+          <div class="row">
+            <input
+              type="range"
+              id="angle"
+              aria-label="Joint position"
+              step="any"
+            />
+            <output id="rad" for="angle"></output>
+          </div>
+        </article>
+      </aside>
+    </main>
+  </body>
+</html>
