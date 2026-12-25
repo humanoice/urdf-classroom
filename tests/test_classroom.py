@@ -8,19 +8,25 @@ from classroom.validation import MESHES, ROOT, Invalid, validate
 
 PENDULUM = (ROOT / "model/urdf/pendulum.urdf").read_text()
 RPO = (ROOT / "model/urdf/rpo.urdf").read_text()
+Q1 = (ROOT / "model/urdf/q1.urdf").read_text()
 
 
 def test_starters():
     pendulum = ET.fromstring(validate(PENDULUM))
     assert len(pendulum.findall("link")) == 2
     assert pendulum.find("joint").get("type") == "continuous"
-    robot = ET.fromstring(validate(RPO))
-    assert len(robot.findall("link")) == 24
-    assert len(robot.findall("joint")) == 23
-    assert {m.get("filename") for m in robot.iter("mesh")} == {
-        "../meshes/" + name for name in MESHES
-    }
-    assert len(MESHES) == 24
+    rpo = ET.fromstring(validate(RPO))
+    assert len(rpo.findall("link")) == 24
+    assert len(rpo.findall("joint")) == 23
+    q1 = ET.fromstring(validate(Q1))
+    assert len(q1.findall("link")) == 26
+    assert len(q1.findall("joint")) == 25
+    assert len(q1.findall(".//collision")) == 38
+    rpo_meshes = {m.get("filename") for m in rpo.iter("mesh")}
+    q1_meshes = {m.get("filename") for m in q1.iter("mesh")}
+    assert len(rpo_meshes) == len(q1_meshes) == 24
+    assert rpo_meshes.isdisjoint(q1_meshes)
+    assert rpo_meshes | q1_meshes == {"../meshes/" + name for name in MESHES}
 
 
 @pytest.mark.parametrize(
@@ -72,7 +78,9 @@ def test_session_and_models():
     for path in (
         "/api/models",
         "/api/models/rpo",
+        "/api/models/q1",
         "/meshes/base_link.STL",
+        "/meshes/q1_pelvis.STL",
         "/model/LICENSE",
     ):
         assert first.get(path).status_code == 401
@@ -85,13 +93,17 @@ def test_session_and_models():
     )
     assert first.get("/session").json() == login.json()
     assert second.get("/session").json() == {"session": None}
+    assert first.get("/api/models").json()["q1"] == "PrimeBOT Q1"
     assert first.get("/api/models/rpo").json()["xml"] == RPO
+    assert first.get("/api/models/q1").json()["xml"] == Q1
     assert first.get("/api/models/no").status_code == 404
     assert first.get("/meshes/no").status_code == 404
-    assert (
-        first.get("/meshes/base_link.STL").content
-        == MESHES["base_link.STL"].read_bytes()
-    )
+    rpo = first.get("/meshes/base_link.STL")
+    assert rpo.content == MESHES["base_link.STL"].read_bytes()
+    assert rpo.headers["Link"] == '</model/LICENSE>; rel="license"'
+    q1 = first.get("/meshes/q1_pelvis.STL")
+    assert q1.content == MESHES["q1_pelvis.STL"].read_bytes()
+    assert "Link" not in q1.headers
     assert first.post("/api/validate", content=PENDULUM).status_code == 200
     assert first.post("/api/validate", content=b"x" * 131073).status_code == 413
     assert first.post("/api/validate", content=b"\xff").status_code == 400

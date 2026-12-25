@@ -8,7 +8,7 @@ Use same-origin HTTPS. Login sets an HTTP-only, Secure, SameSite=Strict cookie f
 | `POST /start` | Send JSON `{"password":"…"}`. Returns `{"session":"…"}`. Wrong passwords return 401. A container throttles each IP after 20 failures in ten minutes with 429. |
 | `POST /stop` | Clears the browser cookie and returns `{"session":null}`. The UI clears its tab drafts. |
 | `GET /api/models` | Model IDs mapped to display names |
-| `GET /api/models/{id}` | Original `{"xml":"…"}` for `pendulum` or `rpo` |
+| `GET /api/models/{id}` | Starter `{"xml":"…"}` for `pendulum`, `rpo` or `q1` |
 | `POST /api/validate` | Send raw UTF-8 XML as `application/xml`. Returns `{"xml":"…"}` for the renderer. Invalid input returns 422 with `{"line":3,"error":"…"}`. Lines start at one. |
 | `GET /meshes/{filename}` | A supplied binary STL, privately cacheable for one day |
 | `GET /model/LICENSE` | RoboParty model license |

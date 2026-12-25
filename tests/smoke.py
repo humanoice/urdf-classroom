@@ -112,6 +112,20 @@ async def exercise(page):
     await page.uncheck("#visual")
     assert initial != await canvas.screenshot()
     await page.click("#camera")
+    await page.select_option("#model", label="PrimeBOT Q1")
+    await status(page)
+    assert await page.locator("#joint option").count() == 22
+    await page.screenshot(path=".cache/q1.png")
+    q1_pose = await canvas.screenshot()
+    await page.select_option("#joint", "left_knee_joint")
+    assert await page.get_attribute("#angle", "max") == "2.4435"
+    await page.fill("#angle", "1.2")
+    assert await page.inner_text("#rad") == "1.20 rad"
+    assert q1_pose != await canvas.screenshot()
+    await page.click("#center")
+    await page.check("#collision")
+    await page.uncheck("#visual")
+    assert q1_pose != await canvas.screenshot()
     await page.select_option("#model", "pendulum")
     await status(page)
     assert "student_0" in await page.inner_text(".cm-content")
@@ -168,7 +182,7 @@ async def main(url, count):
             )
             assert len(set(sessions)) == count
             print(
-                f"{count} unique sessions validated edits and rendered both robots",
+                f"{count} unique sessions validated edits and rendered pendulum and RPO",
                 flush=True,
             )
             for page in pages[1:]:
@@ -176,7 +190,7 @@ async def main(url, count):
             await exercise(pages[0])
             assert not errors, errors
             print(
-                "Desktop and phone layouts, joint movement, collision, XML recovery, resets and logout passed"
+                "Desktop and phone layouts, Q1, joint movement, collision, XML recovery, resets and logout passed"
             )
         except Exception:
             for i, page in enumerate(pages):

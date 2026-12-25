@@ -11,6 +11,7 @@ Use the G2 class password and a browser with WebGL 2. Students need no Docker, R
 3. Remove a closing tag. The editor reports the line and pauses the preview on the last valid model. Undo the change to resume.
 4. Switch to **RoboParty RPO**. Select `left_knee_joint` and move it. Find its limits in the editor with Ctrl+F or Command+F. Try changing the upper bound from `2.5` to `1.0`.
 5. Enable **Collision** and turn off **Visual** to compare the simplified shapes with the rendered parts. The pendulum has no collision shapes.
+6. Switch to **PrimeBOT Q1**. Compare its `left_knee_joint` limits with RoboParty's. The wrists and head are fixed, so they have no sliders.
 
 Drag to orbit, right-drag to pan and scroll to zoom. **Reset view** reframes the model. **Reset XML** restores the selected starter. Edits survive model switches and reloads in the same tab. End the session before leaving a shared computer. There are no cloud saves.
 
@@ -40,4 +41,4 @@ The separate `urdf-classroom` app uses the existing `g2-classroom` Modal Secret.
 
 Modal serves the site, authenticates browsers and validates edited XML. Up to two CPU containers accept 40 concurrent requests each and scale down after inactivity. These settings control request concurrency, not the number of students. Three.js and URDFLoader render locally. The browser reuses parsed meshes across edits.
 
-The [API](API.md) supports the [two original models](model/urdf) from the ROS 2 RoboParty classroom. See [model attribution](THIRD_PARTY.md), the [model license](model/LICENSE) and [Humanoice design system](DESIGN.md). The interface is English-only.
+The [API](API.md) supports [three starters](model/urdf) including Simple pendulum, RoboParty RPO and PrimeBOT Q1. See [model attribution](THIRD_PARTY.md), the [RoboParty license](model/LICENSE) and [Humanoice design system](DESIGN.md). The interface is English-only.

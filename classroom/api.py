@@ -12,7 +12,7 @@ from itsdangerous import BadSignature, URLSafeTimedSerializer
 
 from classroom.validation import MESHES, ROOT, Invalid, validate
 
-MODELS = {"pendulum": "Simple pendulum", "rpo": "RoboParty RPO"}
+MODELS = {"pendulum": "Simple pendulum", "rpo": "RoboParty RPO", "q1": "PrimeBOT Q1"}
 COOKIE = "urdf_session"
 LIFETIME = 12 * 3600
 
@@ -143,15 +143,10 @@ def create_app(password: str, *, secure=True):
     async def mesh(filename: str, request: Request):
         if filename not in MESHES:
             raise HTTPException(404, "Unknown mesh")
-        return asset(
-            request,
-            MESHES[filename],
-            "model/stl",
-            **{
-                "Cache-Control": "private, max-age=86400",
-                "Link": '</model/LICENSE>; rel="license"',
-            },
-        )
+        headers = {"Cache-Control": "private, max-age=86400"}
+        if not filename.startswith("q1_"):
+            headers["Link"] = '</model/LICENSE>; rel="license"'
+        return asset(request, MESHES[filename], "model/stl", **headers)
 
     @app.get("/model/LICENSE", dependencies=protected)
     async def license_text():
